@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docx2pdf-cli"
+version = "1.0.0"
+description = "Convert Microsoft Word (.docx) files to PDF locally, with no cloud services."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "docx2pdf-cli contributors" }]
+keywords = ["docx", "pdf", "word", "convert", "cli", "libreoffice", "reportlab"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Office Suites",
+    "Topic :: Text Processing :: Markup",
+]
+dependencies = [
+    "python-docx>=1.1.0",
+    "reportlab>=4.0.0",
+    "Pillow>=10.0.0",
+    "click>=8.1.0",
+    "pypdf[crypto]>=4.2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "pytest-cov>=5.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/example/docx2pdf-cli"
+Issues = "https://github.com/example/docx2pdf-cli/issues"
+
+[project.scripts]
+docx2pdf = "docx2pdf.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["docx2pdf*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "libreoffice: tests that require a real LibreOffice installation",
+    "slow: longer-running end-to-end tests",
+]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
